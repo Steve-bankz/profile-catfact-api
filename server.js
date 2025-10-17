@@ -11,8 +11,8 @@ const PORT = process.env.PORT || 3000;
 const CAT_FACT_API = process.env.CAT_FACT_API || 'https://catfact.ninja/fact';
 
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per windowMs
+  windowMs: (process.env.RATE_LIMIT_WINDOW || 1) * 60 * 1000, // minutes to ms
+  max: parseInt(process.env.RATE_LIMIT_MAX) || 5,
   message: {
     status: 'error',
     message: 'Too many requests, please try again later.'
